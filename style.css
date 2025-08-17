@@ -1,0 +1,80 @@
+ 
+.font-poppins {
+    font-family: 'Poppins', sans-serif;
+}
+
+ 
+.background-gradient {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #0f172a, #1a202c, #0f172a);
+    background-size: 200% 200%;
+    animation: gradient-animation 15s ease infinite;
+    z-index: 0;
+}
+
+@keyframes gradient-animation {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+ 
+.input-field {
+   
+    @apply w-full bg-slate-800 border-2 border-gray-600 rounded-lg py-2 px-4 focus:outline-none focus:border-teal-500 transition-colors duration-200;
+    color: rgb(10, 17, 31);  
+}
+
+ 
+.form-radio,
+.form-checkbox {
+    @apply text-teal-500 bg-gray-700 border-gray-600 ring-2 ring-transparent focus:ring-teal-500 transition-all duration-200;
+}
+
+ 
+.error-message {
+    @apply text-red-400 text-xs mt-1;
+}
+
+ 
+.status {
+    @apply text-white font-semibold mb-4;
+}
+
+.status.success {
+    @apply bg-green-600;
+}
+
+.status.error {
+    @apply bg-red-600;
+}
+
+ 
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.animate-fade-in {
+    animation: fadeIn 0.6s ease-out forwards;
+}
+
+.animate-fade-in-delay {
+    animation: fadeIn 0.6s ease-out 0.2s forwards;
+    opacity: 0;
+}
+
+.animate-fade-in-delay-2 {
+    animation: fadeIn 0.6s ease-out 0.4s forwards;
+    opacity: 0;
+}

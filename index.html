@@ -1,0 +1,185 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Registration - Devlabs Academy</title>
+    <!-- Tailwind CSS for modern styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Custom CSS for unique touches -->
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts for a clean typeface -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="bg-slate-900 text-slate-100 font-poppins min-h-screen flex items-center justify-center p-4">
+
+    <div class="main-container bg-slate-800 p-8 rounded-3xl shadow-2xl w-full max-w-4xl transition-all duration-500 transform scale-95 opacity-0">
+        
+        <!-- Welcome Screen -->
+        <div id="welcome-container" class="text-center transition-opacity duration-500">
+            <h1 class="text-5xl font-bold text-teal-400 mb-2 animate-fade-in">Devlabs Academy</h1>
+            <h2 class="text-2xl font-semibold text-slate-300 mb-6 animate-fade-in-delay">Welcome to Student Registration</h2>
+            <p class="text-slate-400 mb-8 max-w-lg mx-auto animate-fade-in-delay-2">
+                Join our community of developers! Please click the button below to fill out the registration form.
+            </p>
+            <button id="startRegistrationBtn" class="bg-teal-500 hover:bg-teal-600 text-white font-bold py-3 px-8 rounded-full shadow-lg transform hover:scale-105 transition-all duration-300">
+                Register Now
+            </button>
+        </div>
+
+        <!-- Registration Form -->
+        <form id="regForm" class="space-y-6 transition-opacity duration-500 opacity-0 hidden">
+            <h3 class="text-3xl font-bold text-teal-400 text-center mb-6">Student Registration Form</h3>
+
+            <!-- Status/Error Message Container -->
+            <div id="status" class="status p-4 rounded-xl text-center font-semibold text-sm hidden"></div>
+
+            <!-- Fieldset for Basic Details -->
+            <fieldset class="border-2 border-slate-700 rounded-xl p-6 space-y-4">
+                <legend class="text-lg font-semibold text-slate-300 px-2">Basic Details</legend>
+                <div class="grid md:grid-cols-2 gap-4">
+                    <div>
+                        <label for="firstName" class="block text-sm font-medium text-slate-400 mb-1">First Name</label>
+                        <input type="text" id="firstName" name="firstName" placeholder="e.g., Sanilka" class="input-field" required>
+                        <p id="firstName-error" class="error-message"></p>
+                    </div>
+                    <div>
+                        <label for="lastName" class="block text-sm font-medium text-slate-400 mb-1">Last Name</label>
+                        <input type="text" id="lastName" name="lastName" placeholder="e.g., Gimhan" class="input-field" required>
+                        <p id="lastName-error" class="error-message"></p>
+                    </div>
+                </div>
+                <div class="grid md:grid-cols-2 gap-4">
+                    <div>
+                        <label for="dob" class="block text-sm font-medium text-slate-400 mb-1">Date of Birth</label>
+                        <input type="date" id="dob" name="dob" class="input-field" required>
+                        <p id="dob-error" class="error-message"></p>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-slate-400 mb-1">Gender</label>
+                        <div class="flex space-x-6">
+                            <label><input type="radio" name="gender" value="Male" required class="form-radio text-teal-500"> Male</label>
+                            <label><input type="radio" name="gender" value="Female" required class="form-radio text-teal-500"> Female</label>
+                            <label><input type="radio" name="gender" value="Other" required class="form-radio text-teal-500"> Other</label>
+                        </div>
+                        <p id="gender-error" class="error-message"></p>
+                    </div>
+                </div>
+            </fieldset>
+
+            <!-- Fieldset for Credentials -->
+            <fieldset class="border-2 border-slate-700 rounded-xl p-6 space-y-4">
+                <legend class="text-lg font-semibold text-slate-300 px-2">Sign up</legend>
+                <div class="grid md:grid-cols-2 gap-4">
+                    <div>
+                        <label for="userName" class="block text-sm font-medium text-slate-400 mb-1">Username</label>
+                        <input type="text" id="userName" name="userName" placeholder="e.g., Sanilka123" class="input-field" required>
+                        <p id="userName-error" class="error-message"></p>
+                    </div>
+                    <div>
+                        <label for="password" class="block text-sm font-medium text-slate-400 mb-1">Password</label>
+                        <input type="password" id="password" name="password" placeholder="8 characters minimum" class="input-field" required>
+                        <p id="password-error" class="error-message"></p>
+                    </div>
+                </div>
+            </fieldset>
+
+            <!-- Fieldset for Contact Details -->
+            <fieldset class="border-2 border-slate-700 rounded-xl p-6 space-y-4">
+                <legend class="text-lg font-semibold text-slate-300 px-2">Contact Details</legend>
+                <div>
+                    <label for="address" class="block text-sm font-medium text-slate-400 mb-1">Address</label>
+                    <textarea id="address" name="address" rows="3" placeholder="Street, City, Postal Code" class="input-field" required></textarea>
+                    <p id="address-error" class="error-message"></p>
+                </div>
+                <div class="grid md:grid-cols-2 gap-4">
+                    <div>
+                        <label for="country" class="block text-sm font-medium text-slate-400 mb-1">Country</label>
+                        <select id="country" name="country" class="input-field" required>
+                            <option value="">— Select Country —</option>
+                            <option value="usa">United States</option>
+                            <option value="can">Canada</option>
+                            <option value="uk">United Kingdom</option>
+                            <option value="aus">Australia</option>
+                            <option value="ind">India</option>
+                        </select>
+                        <p id="country-error" class="error-message"></p>
+                    </div>
+                    <div>
+                        <label for="email" class="block text-sm font-medium text-slate-400 mb-1">Email</label>
+                        <input type="email" id="email" name="email" placeholder="name@example.com" class="input-field" required>
+                        <p id="email-error" class="error-message"></p>
+                    </div>
+                </div>
+                <div class="grid md:grid-cols-2 gap-4">
+                    <div>
+                        <label for="mobile" class="block text-sm font-medium text-slate-400 mb-1">Mobile Phone</label>
+                        <input type="tel" id="mobile" name="mobile" placeholder="e.g., 1234567890" class="input-field" required>
+                        <p id="mobile-error" class="error-message"></p>
+                    </div>
+                    <div>
+                        <label for="homePhone" class="block text-sm font-medium text-slate-400 mb-1">Home Phone</label>
+                        <input type="tel" id="homePhone" name="homePhone" placeholder="0XX XXX XXXX" class="input-field">
+                        <p id="homePhone-error" class="error-message"></p>
+                    </div>
+                </div>
+            </fieldset>
+
+            <!-- Fieldset for Educational Qualifications -->
+            <fieldset class="border-2 border-slate-700 rounded-xl p-6">
+                <legend class="text-lg font-semibold text-slate-300 px-2">Educational Qualifications</legend>
+                <div class="flex flex-wrap gap-x-6 mt-4">
+                    <label><input type="checkbox" name="qualifications" value="O/L" class="form-checkbox text-teal-500 rounded"> O/L</label>
+                    <label><input type="checkbox" name="qualifications" value="A/L" class="form-checkbox text-teal-500 rounded"> A/L</label>
+                    <label><input type="checkbox" name="qualifications" value="Diploma" class="form-checkbox text-teal-500 rounded"> Diploma</label>
+                    <label><input type="checkbox" name="qualifications" value="Degree" class="form-checkbox text-teal-500 rounded"> Degree</label>
+                </div>
+                <p id="qualifications-error" class="error-message"></p>
+            </fieldset>
+
+            <!-- Fieldset for Parent Details -->
+            <fieldset class="border-2 border-slate-700 rounded-xl p-6 space-y-4">
+                <legend class="text-lg font-semibold text-slate-300 px-2">Parent Details</legend>
+                <div class="grid md:grid-cols-2 gap-4">
+                    <div class="full">
+                        <label for="parentName" class="block text-sm font-medium text-slate-400 mb-1">Parent Name</label>
+                        <input type="text" id="parentName" name="parentName" class="input-field">
+                        <p id="parentName-error" class="error-message"></p>
+                    </div>
+                    <div>
+                        <label for="nic" class="block text-sm font-medium text-slate-400 mb-1">NIC</label>
+                        <input type="text" id="nic" name="nic" placeholder="NIC number" class="input-field">
+                        <p id="nic-error" class="error-message"></p>
+                    </div>
+                    <div>
+                        <label for="parentContact" class="block text-sm font-medium text-slate-400 mb-1">Contact Number</label>
+                        <input type="tel" id="parentContact" name="parentContact" class="input-field">
+                        <p id="parentContact-error" class="error-message"></p>
+                    </div>
+                </div>
+            </fieldset>
+
+            <!-- Action Buttons -->
+            <div class="flex justify-between items-center pt-4">
+                <button type="button" id="backBtn" class="px-6 py-3 rounded-full font-bold text-slate-300 hover:text-slate-100 transition-colors duration-300">
+                    Back
+                </button>
+                <div class="space-x-4">
+                    <button type="reset" id="clearBtn" class="bg-slate-700 hover:bg-slate-600 text-white font-bold py-3 px-8 rounded-full shadow-lg transform hover:scale-105 transition-all duration-300">
+                        Clear
+                    </button>
+                    <button type="submit" id="submitBtn" class="bg-teal-500 hover:bg-teal-600 text-white font-bold py-3 px-8 rounded-full shadow-lg transform hover:scale-105 transition-all duration-300">
+                        Register
+                    </button>
+                </div>
+            </div>
+
+        </form>
+
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
